@@ -37,7 +37,7 @@ function CheckoutContent() {
       }
 
       const cashfree = await load({
-        mode: "sandbox", // Set to "production" in production
+        mode: "production",
       })
 
       if (cashfree) {
