@@ -7,6 +7,7 @@ const corsHeaders = {
 
 interface InitiateRequest {
   amount: number
+  phone: string
 }
 
 Deno.serve(async (req: Request) => {
@@ -18,11 +19,11 @@ Deno.serve(async (req: Request) => {
   }
 
   try {
-    const { amount }: InitiateRequest = await req.json()
+    const { amount, phone }: InitiateRequest = await req.json()
 
-    if (!amount) {
+    if (!amount || !phone) {
       return new Response(
-        JSON.stringify({ success: false, error: 'Missing required parameter: amount' }),
+        JSON.stringify({ success: false, error: 'Missing required parameters: amount, phone' }),
         { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       )
     }
@@ -62,7 +63,7 @@ Deno.serve(async (req: Request) => {
       order_id: merchantOrderId,
       customer_details: {
           customer_id: `cust_${merchantOrderId}`,
-          customer_phone: "9999999999" // Dummy value, Cashfree checkout will capture real one
+          customer_phone: phone
       },
       order_meta: {
           return_url: `${callbackBaseUrl}/callback?orderId={order_id}`

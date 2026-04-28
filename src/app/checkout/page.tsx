@@ -9,6 +9,7 @@ import BackgroundGlow from '@/components/BackgroundGlow'
 function CheckoutContent() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [phone, setPhone] = useState('')
 
   const handlePay = async () => {
 
@@ -25,7 +26,7 @@ function CheckoutContent() {
             'Authorization': `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
             'apikey': process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
           },
-          body: JSON.stringify({ amount: 20 }),
+          body: JSON.stringify({ amount: 20, phone }),
         }
       )
 
@@ -58,7 +59,8 @@ function CheckoutContent() {
         onPay={handlePay}
         loading={loading}
         error={error}
-        phone={null}
+        phone={phone}
+        onPhoneChange={setPhone}
       />
     </main>
   )

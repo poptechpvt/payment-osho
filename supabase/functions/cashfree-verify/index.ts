@@ -90,7 +90,7 @@ Deno.serve(async (req: Request) => {
       const phone = data.customer_details?.customer_phone
       let userId: string | null = null
       
-      if (phone && phone !== '9999999999') {
+      if (phone) {
         try {
           userId = await createOrGetUser(supabase, phone, orderIdentifier)
         } catch (err) {
